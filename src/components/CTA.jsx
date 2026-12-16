@@ -1,28 +1,41 @@
-import { Link } from "react-router-dom"
+
+import { Link } from "react-router-dom";
 
 function CTA() {
-
   return (
-    <section className="bg-orange-500 py-20 px-6 text-center text-white">
+    <section className="bg-orange-500 px-6 py-20 text-center text-white">
 
-      <h2 className="text-5xl font-bold mb-6">
-        Need Urgent Home Service?
-      </h2>
+      <div className="mx-auto max-w-4xl">
 
-      <p className="text-xl mb-8">
-        Book trusted professionals instantly.
-      </p>
+        <span className="mb-5 inline-block rounded-full border border-white/30 bg-orange-600/40 px-5 py-2 text-sm font-semibold">
+          SERVORACARE · GWALIOR
+        </span>
 
-      <Link to="/book-service">
+        <h2 className="mb-6 text-3xl font-extrabold sm:text-5xl">
+          Need Help With Your Home?
+        </h2>
 
-        <button className="bg-white text-orange-500 px-8 py-3 rounded-xl text-lg font-semibold hover:bg-gray-100">
-          Book Service
-        </button>
+        <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed sm:text-xl">
+          Explore electrical, plumbing, AC repair, CCTV installation,
+          painting and room cleaning services in Gwalior.
+          Submit your booking request online with ServoraCare.
+        </p>
 
-      </Link>
+        <Link
+          to="/services"
+          className="inline-flex items-center justify-center rounded-xl bg-white px-8 py-4 text-lg font-semibold text-orange-600 shadow-lg transition hover:bg-gray-100"
+        >
+          Explore Our Services
+        </Link>
+
+        <p className="mt-5 text-sm text-orange-50">
+          Booking confirmation is subject to service and technician availability.
+        </p>
+
+      </div>
 
     </section>
-  )
+  );
 }
 
-export default CTA
+export default CTA;
