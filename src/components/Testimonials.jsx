@@ -1,68 +1,88 @@
-const testimonials = [
 
+import {
+  Search,
+  ClipboardList,
+  UserCheck,
+  MessageCircle
+} from "lucide-react";
+
+const steps = [
   {
-    name: "Rahul Sharma",
-    review: "Excellent electrician service and fast response."
+    title: "Explore Services",
+    description:
+      "Browse the available home services, including electrical work, plumbing, AC repair, CCTV installation, painting and room cleaning.",
+    icon: <Search size={36} />
   },
-
   {
-    name: "Priya Verma",
-    review: "Professional AC repair service at affordable price."
+    title: "Submit a Booking",
+    description:
+      "Choose the service you need and provide the required details through the online booking form.",
+    icon: <ClipboardList size={36} />
   },
-
   {
-    name: "Amit Singh",
-    review: "Trusted technicians and smooth booking process."
+    title: "Booking Confirmation",
+    description:
+      "Your booking request is processed according to service requirements and technician availability.",
+    icon: <UserCheck size={36} />
+  },
+  {
+    title: "Get Support",
+    description:
+      "Contact ServoraCare if you need assistance with your booking or have questions about the service process.",
+    icon: <MessageCircle size={36} />
   }
-
-]
+];
 
 function Testimonials() {
-
   return (
-    <section className="bg-gray-100 py-24 px-6">
+    <section className="bg-gray-100 px-6 py-20 sm:py-24">
+      <div className="mx-auto max-w-7xl">
 
-      <div className="max-w-6xl mx-auto">
+        <div className="mx-auto mb-16 max-w-3xl text-center">
 
-        <div className="text-center mb-16">
+          <span className="mb-5 inline-block rounded-full bg-orange-100 px-5 py-2 text-sm font-semibold text-orange-600">
+            HOW IT WORKS
+          </span>
 
-          <h2 className="text-5xl font-bold text-blue-900 mb-4">
-            Customer Reviews
+          <h2 className="mb-4 text-3xl font-bold text-blue-900 sm:text-5xl">
+            How ServoraCare Works
           </h2>
 
-          <p className="text-gray-600 text-lg">
-            What our customers say about ServoraCare.
+          <p className="text-lg leading-relaxed text-gray-600">
+            From selecting a home service to receiving booking
+            confirmation, here's how to get started with ServoraCare.
           </p>
 
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
 
-          {testimonials.map((item, index) => (
-
-            <div
-              key={index}
-              className="bg-white p-8 rounded-3xl shadow-md"
+          {steps.map((step) => (
+            <article
+              key={step.title}
+              className="rounded-3xl bg-white p-8 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
             >
 
-              <p className="text-gray-700 mb-6">
-                "{item.review}"
-              </p>
+              <div className="mb-6 flex justify-center text-orange-500">
+                {step.icon}
+              </div>
 
-              <h3 className="text-xl font-bold text-blue-900">
-                {item.name}
+              <h3 className="mb-3 text-xl font-bold text-blue-950">
+                {step.title}
               </h3>
 
-            </div>
+              <p className="text-sm leading-7 text-gray-600">
+                {step.description}
+              </p>
 
+            </article>
           ))}
 
         </div>
 
       </div>
-
     </section>
-  )
+  );
 }
 
-export default Testimonials
+export default Testimonials;
