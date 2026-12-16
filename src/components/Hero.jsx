@@ -1,98 +1,71 @@
-import { Link } from "react-router-dom"
-import heroImage from "../assets/page.png"; 
+
+import { Link } from "react-router-dom";
+import heroImage from "../assets/page.png";
 
 function Hero() {
   return (
     <section
-  className="relative min-h-screen bg-cover bg-center bg-no-repeat"
-  style={{
-    backgroundImage: `url(${heroImage})`,
-  }}
->
-  {/* Dark Overlay */}
-  <div className="absolute inset-0 bg-gradient-to-r from-blue-950/90 via-blue-900/70 to-transparent"></div>
+      className="relative flex min-h-[85vh] items-center bg-cover bg-center bg-no-repeat"
+      style={{ backgroundImage: `url(${heroImage})` }}
+    >
+      {/* Background overlay */}
+      <div className="absolute inset-0 bg-gradient-to-r from-blue-950/95 via-blue-900/80 to-blue-950/30"></div>
 
-  {/* Content */}
-  <div className="relative z-10 max-w-7xl mx-auto px-6 py-28">
+      {/* Main content */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-24">
+        <div className="max-w-2xl">
 
-    <div className="max-w-2xl">
+          <span className="mb-6 inline-block rounded-full border border-white/20 bg-blue-900/60 px-5 py-2 text-sm font-semibold text-white">
+            HOME SERVICES IN GWALIOR
+          </span>
 
-      <span className="inline-block bg-blue-900/50 border border-white/20 px-5 py-2 rounded-full text-sm font-semibold mb-6">
-        ✔ PROFESSIONAL • RELIABLE • TRUSTED
-      </span>
+          <h1 className="text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
+            Home Services
+            <br />
+            Made Easier in
+            <span className="text-orange-400"> Gwalior</span>
+          </h1>
 
-      <h1 className="text-6xl font-extrabold leading-tight text-white">
+          <p className="mt-8 max-w-xl text-lg leading-8 text-gray-200 sm:text-xl">
+            Looking for an electrician, plumber, AC repair,
+            CCTV installation, painting or room cleaning?
+            Explore home services with ServoraCare and
+            submit your booking request online.
+          </p>
 
-        Trusted Home
-        <br />
+          {/* Action buttons */}
+          <div className="mt-10 flex flex-wrap gap-5">
+            <Link
+              to="/services"
+              className="rounded-xl bg-orange-500 px-8 py-4 text-lg font-semibold text-white shadow-lg transition hover:bg-orange-600"
+            >
+              Explore Services
+            </Link>
 
-        Services
+            <Link
+              to="/about"
+              className="rounded-xl border border-white px-8 py-4 text-lg font-semibold text-white transition hover:bg-white hover:text-blue-900"
+            >
+              About ServoraCare
+            </Link>
+          </div>
 
-        <span className="text-orange-400">
-          {" "}At Your
-        </span>
+          {/* Service information */}
+          <div className="mt-12 border-t border-white/20 pt-6">
+            <p className="text-sm font-semibold uppercase tracking-wider text-orange-300">
+              Services available
+            </p>
 
-        <br />
+            <p className="mt-3 leading-7 text-gray-200">
+              Electrical work · Plumbing · AC Repair · CCTV
+              Installation · Painting · Room Cleaning
+            </p>
+          </div>
 
-        <span className="text-orange-400">
-          Doorstep
-        </span>
-
-      </h1>
-
-      <p className="text-xl text-gray-200 mt-8 max-w-xl leading-8">
-
-        Book verified electricians, plumbers,
-        AC technicians, CCTV installers and
-        other trusted professionals with fast,
-        reliable and affordable service.
-
-      </p>
-
-      <div className="flex flex-wrap gap-5 mt-10">
-
-        <Link to="/book-service">
-          <button className="bg-orange-500 hover:bg-orange-600 transition px-8 py-4 rounded-xl text-lg font-semibold shadow-lg">
-            Book Service
-          </button>
-        </Link>
-
-        <Link to="/services">
-          <button className="border border-white px-8 py-4 rounded-xl hover:bg-white hover:text-blue-900 transition text-lg">
-            Explore Services
-          </button>
-        </Link>
-
+        </div>
       </div>
-
-      {/* Trust Badges */}
-
-      <div className="flex flex-wrap gap-8 mt-12 text-white">
-
-        <div>
-          <p className="font-bold">✔ Verified</p>
-          <p className="text-gray-300">Professionals</p>
-        </div>
-
-        <div>
-          <p className="font-bold">⏰ Fast</p>
-          <p className="text-gray-300">On-Time Service</p>
-        </div>
-
-        <div>
-          <p className="font-bold">💰 Transparent</p>
-          <p className="text-gray-300">Pricing</p>
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-  )
+    </section>
+  );
 }
 
-export default Hero
-
+export default Hero;
