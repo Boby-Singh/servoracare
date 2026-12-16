@@ -17,9 +17,9 @@ const services = [
   {
     title: "Electrician",
     category: "Electrical Solutions",
-    desc: "Get professional assistance for electrical repairs, installations and everyday electrical problems at your home.",
+    desc: "Request help with common household electrical work in Gwalior, including electrical repairs, fittings, installations and troubleshooting.",
     features: [
-      "Switch & socket repair",
+      "Switch and socket repair",
       "Wiring and installation",
       "Fan and light fitting",
       "Electrical troubleshooting"
@@ -30,7 +30,7 @@ const services = [
   {
     title: "Plumber",
     category: "Plumbing Solutions",
-    desc: "From leaking taps to plumbing installations, get assistance with your household plumbing requirements.",
+    desc: "Find assistance for everyday plumbing requirements, from leaking taps and pipes to bathroom fittings and household installations.",
     features: [
       "Tap and pipe leakage",
       "Bathroom fittings",
@@ -43,7 +43,7 @@ const services = [
   {
     title: "CCTV Installation",
     category: "Home Security",
-    desc: "Improve your property security with professional CCTV installation and setup assistance.",
+    desc: "Request CCTV installation and setup assistance for your home, office or other property in Gwalior.",
     features: [
       "Camera installation",
       "DVR / NVR setup",
@@ -56,7 +56,7 @@ const services = [
   {
     title: "AC Repair",
     category: "Cooling Solutions",
-    desc: "Keep your cooling system running smoothly with AC repair, servicing and maintenance assistance.",
+    desc: "Get assistance with common air-conditioning problems, AC inspection, servicing and installation requirements.",
     features: [
       "AC inspection",
       "Cooling problem diagnosis",
@@ -69,7 +69,7 @@ const services = [
   {
     title: "Painting",
     category: "Home Improvement",
-    desc: "Refresh your living spaces with professional painting assistance for residential and office interiors.",
+    desc: "Plan a home or office painting project with assistance for interior walls, surface preparation and colour selection.",
     features: [
       "Interior painting",
       "Wall preparation",
@@ -82,7 +82,7 @@ const services = [
   {
     title: "Room Cleaning",
     category: "Cleaning Solutions",
-    desc: "Maintain a fresh and comfortable space with room cleaning services for homes and offices.",
+    desc: "Request general room cleaning for homes, apartments and offices to help maintain clean and comfortable spaces.",
     features: [
       "Room dusting",
       "Floor cleaning",
@@ -106,165 +106,156 @@ const theme = {
 function Services() {
   const navigate = useNavigate();
 
+  const handleBooking = (service) => {
+    navigate("/book-service", {
+      state: service ? { service } : {}
+    });
+  };
+
   return (
-    <section className="bg-slate-50 py-20 px-5 sm:px-8">
+    <section
+      className="bg-slate-50 px-5 py-20 sm:px-8"
+      aria-labelledby="services-heading"
+    >
+      <div className="mx-auto max-w-7xl">
 
-      <div className="max-w-7xl mx-auto">
+        {/* Section heading */}
+        <div className="mx-auto mb-16 max-w-3xl text-center">
 
-        {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-
-          <span className="inline-block bg-orange-100 text-orange-600 px-5 py-2 rounded-full text-sm font-semibold mb-5">
+          <span className="mb-5 inline-block rounded-full bg-orange-100 px-5 py-2 text-sm font-semibold text-orange-600">
             SERVORACARE HOME SERVICES
           </span>
 
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-blue-950 mb-5">
-            Everything Your Home Needs,
-            <span className="text-orange-500"> One Place.</span>
+          <h2
+            id="services-heading"
+            className="mb-5 text-3xl font-extrabold text-blue-950 sm:text-5xl"
+          >
+            Home Services in Gwalior,
+            <span className="text-orange-500"> All in One Place.</span>
           </h2>
 
-          <p className="text-gray-600 text-base sm:text-lg leading-relaxed">
-            From everyday repairs to home improvement, book reliable
-            home service assistance through ServoraCare.
-            Making home maintenance easier, smarter and more convenient.
+          <p className="text-base leading-relaxed text-gray-600 sm:text-lg">
+            ServoraCare helps customers explore and request household
+            services in Gwalior. Whether you need electrical work,
+            plumbing, AC repair, CCTV installation, painting or room
+            cleaning, choose a service and submit your booking request online.
           </p>
 
         </div>
 
-        {/* Service Cards */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Service cards */}
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
 
           {services.map((service) => {
-
             const Icon = service.icon;
 
             return (
-              <div
+              <article
                 key={service.title}
-                className="group bg-white rounded-3xl p-7 sm:p-8
-                border border-gray-100 shadow-sm
-                hover:shadow-xl hover:-translate-y-2
-                transition-all duration-300 flex flex-col"
+                className="group flex flex-col rounded-3xl border border-gray-100 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl sm:p-8"
               >
 
-                {/* Icon and Category */}
-                <div className="flex items-center justify-between mb-7">
+                {/* Icon and category */}
+                <div className="mb-7 flex items-center justify-between">
 
-                  <div className={`w-16 h-16 rounded-2xl flex items-center justify-center
-                    ${theme[service.color]}
-                    group-hover:text-white transition-all duration-300`}>
+                  <div
+                    className={`flex h-16 w-16 items-center justify-center rounded-2xl ${theme[service.color]} transition-all duration-300 group-hover:text-white`}
+                  >
                     <Icon size={34} strokeWidth={1.8} />
                   </div>
 
-                  <span className="text-xs font-semibold text-gray-500
-                    bg-gray-100 px-3 py-2 rounded-full">
+                  <span className="rounded-full bg-gray-100 px-3 py-2 text-xs font-semibold text-gray-500">
                     {service.category}
                   </span>
 
                 </div>
 
                 {/* Title */}
-                <h3 className="text-2xl font-bold text-blue-950 mb-3
-                  group-hover:text-orange-500 transition">
+                <h3 className="mb-3 text-2xl font-bold text-blue-950 transition group-hover:text-orange-500">
                   {service.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-gray-600 text-sm leading-7 mb-6">
+                <p className="mb-6 text-sm leading-7 text-gray-600">
                   {service.desc}
                 </p>
 
                 {/* Features */}
-                <div className="border-t border-gray-100 pt-5 mb-7">
+                <div className="mb-7 border-t border-gray-100 pt-5">
 
-                  <h4 className="font-bold text-gray-800 text-sm mb-4">
-                    What we can help with
+                  <h4 className="mb-4 text-sm font-bold text-gray-800">
+                    Services may include
                   </h4>
 
                   <ul className="space-y-3">
-
-                    {service.features.map((feature, index) => (
+                    {service.features.map((feature) => (
                       <li
-                        key={index}
-                        className="flex items-center gap-3 text-sm text-gray-600"
+                        key={feature}
+                        className="flex items-start gap-3 text-sm text-gray-600"
                       >
                         <CheckCircle2
                           size={17}
-                          className="text-green-500 shrink-0"
+                          className="mt-0.5 shrink-0 text-green-500"
                         />
                         {feature}
                       </li>
                     ))}
-
                   </ul>
 
                 </div>
 
-                {/* Trust Information */}
-                <div className="flex flex-wrap items-center gap-4
-                  text-xs text-gray-500 mb-7 mt-auto">
+                {/* Booking information */}
+                <div className="mb-7 mt-auto flex flex-wrap items-center gap-4 text-xs text-gray-500">
 
                   <span className="flex items-center gap-1.5">
                     <BadgeCheck size={16} className="text-blue-600" />
-                    Booking confirmation
+                    Booking request
                   </span>
 
                   <span className="flex items-center gap-1.5">
                     <Clock size={16} className="text-orange-500" />
-                    Availability based
+                    Subject to availability
                   </span>
 
                 </div>
 
-                {/* Booking Button */}
+                {/* Booking button */}
                 <button
-                  onClick={() =>
-                    navigate("/book-service", {
-                      state: {
-                        service: service.title
-                      }
-                    })
-                  }
-                  className="w-full flex items-center justify-center gap-3
-                  bg-blue-950 text-white font-semibold
-                  py-4 rounded-xl
-                  hover:bg-orange-500
-                  transition-all duration-300 group/btn"
+                  type="button"
+                  onClick={() => handleBooking(service.title)}
+                  className="group/btn flex w-full items-center justify-center gap-3 rounded-xl bg-blue-950 py-4 font-semibold text-white transition-all duration-300 hover:bg-orange-500"
                 >
                   Book This Service
 
                   <ArrowRight
                     size={19}
-                    className="group-hover/btn:translate-x-1 transition-transform"
+                    className="transition-transform group-hover/btn:translate-x-1"
                   />
-
                 </button>
 
-              </div>
+              </article>
             );
           })}
 
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-16 bg-blue-950 rounded-3xl p-8 sm:p-12
-          text-center text-white">
+        <div className="mt-16 rounded-3xl bg-blue-950 p-8 text-center text-white sm:p-12">
 
-          <h3 className="text-2xl sm:text-3xl font-bold mb-4">
-            Your Home Deserves the Best Care!
+          <h3 className="mb-4 text-2xl font-bold sm:text-3xl">
+            Need Help With Your Home?
           </h3>
 
-          <p className="text-blue-100 mb-7 max-w-2xl mx-auto leading-relaxed">
-            Need help with something around your home?
-            Explore our services and book the assistance you need
-            with ServoraCare.
+          <p className="mx-auto mb-7 max-w-2xl leading-relaxed text-blue-100">
+            Explore the available services, choose what you need
+            and submit a booking request through ServoraCare.
+            Service confirmation depends on technician availability.
           </p>
 
           <button
-            onClick={() => navigate("/book-service")}
-            className="bg-orange-500 hover:bg-orange-600
-            text-white px-8 py-4 rounded-xl font-bold
-            transition shadow-lg"
+            type="button"
+            onClick={() => handleBooking(null)}
+            className="rounded-xl bg-orange-500 px-8 py-4 font-bold text-white shadow-lg transition hover:bg-orange-600"
           >
             Book a Service Now
           </button>
@@ -272,7 +263,6 @@ function Services() {
         </div>
 
       </div>
-
     </section>
   );
 }
