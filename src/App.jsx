@@ -43,6 +43,8 @@ const SupportInbox = lazy(() => import("./pages/admin/SupportInbox"));
 const Payments = lazy(() => import("./pages/admin/Payments"));
 const AdminBlogs = lazy(() => import("./pages/admin/AdminBlogs"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const TermsAndConditions = lazy(() => import("./pages/TermsAndConditions"));
+const CancellationRefund = lazy(() => import("./pages/CancellationRefund"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Loading screen
@@ -77,6 +79,8 @@ function App() {
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogDetails />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />}/>
+            <Route path="/terms-and-conditions" element={<TermsAndConditions />}/>
+            <Route path="/cancellation-refund" element={<CancellationRefund />}/>
 
             {/* CAREERS */}
             <Route path="/careers" element={<Careers />} />

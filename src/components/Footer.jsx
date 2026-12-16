@@ -6,6 +6,9 @@ import {
   Phone,
   ArrowRight,
   Home,
+  ShieldCheck,
+  FileText,
+  RefreshCw,
 } from "lucide-react";
 
 function Footer() {
@@ -30,13 +33,25 @@ function Footer() {
   ];
 
   const policies = [
-    { name: "Privacy Policy", path: "/privacy-policy" },
+    {
+      name: "Privacy Policy",
+      path: "/privacy-policy",
+      icon: ShieldCheck,
+    },
+    {
+      name: "Terms & Conditions",
+      path: "/terms-and-conditions",
+      icon: FileText,
+    },
+    {
+      name: "Cancellation & Refund",
+      path: "/cancellation-refund",
+      icon: RefreshCw,
+    },
   ];
 
   return (
     <footer className="bg-blue-950 text-white">
-
-      {/* MAIN FOOTER */}
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
 
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -45,6 +60,7 @@ function Footer() {
           <div>
             <Link
               to="/"
+              aria-label="ServoraCare homepage"
               className="mb-4 inline-flex items-center gap-2"
             >
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-500">
@@ -66,7 +82,6 @@ function Footer() {
               Pradesh. Explore available services and submit
               booking requests through our website.
             </p>
-
           </div>
 
           {/* QUICK LINKS */}
@@ -90,7 +105,7 @@ function Footer() {
             </ul>
           </div>
 
-          {/* OUR SERVICES */}
+          {/* SERVICES */}
           <div>
             <h3 className="mb-5 text-lg font-bold">
               Our Services
@@ -118,7 +133,6 @@ function Footer() {
             </h3>
 
             <ul className="space-y-4">
-
               <li className="flex items-start gap-3">
                 <MapPin
                   size={20}
@@ -157,7 +171,6 @@ function Footer() {
                   +91 62651 23521
                 </a>
               </li>
-
             </ul>
 
             <Link
@@ -167,38 +180,43 @@ function Footer() {
               Contact Us
               <ArrowRight size={16} />
             </Link>
-
           </div>
-
         </div>
 
         {/* POLICY LINKS */}
         <div className="mt-12 border-t border-blue-800 pt-7">
+          <h3 className="mb-5 text-center text-sm font-bold uppercase tracking-wider text-gray-300">
+            Legal & Customer Support
+          </h3>
 
-          <div className="flex flex-wrap justify-center gap-x-7 gap-y-3 text-sm">
-            {policies.map((policy) => (
-              <Link
-                key={policy.path}
-                to={policy.path}
-                className="text-gray-300 transition hover:text-orange-400"
-              >
-                {policy.name}
-              </Link>
-            ))}
+          <div className="flex flex-wrap justify-center gap-x-7 gap-y-4">
+            {policies.map((policy) => {
+              const Icon = policy.icon;
+
+              return (
+                <Link
+                  key={policy.path}
+                  to={policy.path}
+                  className="inline-flex items-center gap-2 text-sm text-gray-300 transition hover:text-orange-400"
+                >
+                  <Icon size={16} />
+                  {policy.name}
+                </Link>
+              );
+            })}
 
             <Link
               to="/contact"
-              className="text-gray-300 transition hover:text-orange-400"
+              className="inline-flex items-center gap-2 text-sm text-gray-300 transition hover:text-orange-400"
             >
+              <Mail size={16} />
               Help & Support
             </Link>
           </div>
-
         </div>
 
         {/* COPYRIGHT */}
         <div className="mt-7 border-t border-blue-800 pt-6 text-center">
-
           <p className="text-sm text-gray-400">
             © {currentYear} ServoraCare. All Rights Reserved.
           </p>
@@ -206,11 +224,8 @@ function Footer() {
           <p className="mt-2 text-xs text-gray-500">
             Your Home, Our Care.
           </p>
-
         </div>
-
       </div>
-
     </footer>
   );
 }
