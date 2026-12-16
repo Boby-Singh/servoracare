@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import {
@@ -12,6 +13,10 @@ import {
   FaPaperPlane,
 } from "react-icons/fa";
 
+const WHATSAPP_NUMBER = "916265123521";
+const PHONE_NUMBER = "+916265123521";
+const EMAIL = "support@servoracare.in";
+
 function Contact() {
   const [formData, setFormData] = useState({
     name: "",
@@ -21,33 +26,68 @@ function Contact() {
     message: "",
   });
 
+  const [error, setError] = useState("");
+
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    if (error) setError("");
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    setError("");
 
-    const phone = "916265123521";
+    const cleanData = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      phone: formData.phone.trim(),
+      subject: formData.subject.trim(),
+      message: formData.message.trim(),
+    };
 
-    const message = `📩 New Contact Query
+    if (
+      !cleanData.name ||
+      !cleanData.email ||
+      !cleanData.phone ||
+      !cleanData.subject ||
+      !cleanData.message
+    ) {
+      setError("Please complete all fields before submitting.");
+      return;
+    }
 
-👤 Name: ${formData.name}
-📧 Email: ${formData.email}
-📞 Phone: ${formData.phone}
-📌 Subject: ${formData.subject}
+    const whatsappMessage = `New Contact Query - ServoraCare
 
-💬 Message:
-${formData.message}`;
+Name: ${cleanData.name}
+Email: ${cleanData.email}
+Phone: ${cleanData.phone}
+Subject: ${cleanData.subject}
 
-    const whatsappURL = `https://wa.me/${phone}?text=${encodeURIComponent(
-      message
+Message:
+${cleanData.message}`;
+
+    const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      whatsappMessage
     )}`;
 
-    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    // Open WhatsApp before clearing the form.
+    const whatsappWindow = window.open(
+      whatsappURL,
+      "_blank"
+    );
+
+    if (!whatsappWindow) {
+      setError(
+        "Your browser blocked the WhatsApp window. Please allow pop-ups and try again."
+      );
+      return;
+    }
 
     setFormData({
       name: "",
@@ -58,25 +98,47 @@ ${formData.message}`;
     });
   };
 
+  const socialLinks = [
+    {
+      name: "Facebook",
+      url: "https://www.facebook.com/Boby.Singh.saini.908/",
+      icon: <FaFacebook />,
+      style:
+        "bg-blue-50 text-blue-700 hover:bg-blue-900",
+    },
+    {
+      name: "Instagram",
+      url: "https://www.instagram.com/servoracare.in",
+      icon: <FaInstagram />,
+      style:
+        "bg-pink-50 text-pink-600 hover:bg-pink-600",
+    },
+    {
+      name: "LinkedIn",
+      url: "https://www.linkedin.com/company/servoracare/",
+      icon: <FaLinkedin />,
+      style:
+        "bg-blue-50 text-blue-700 hover:bg-blue-700",
+    },
+    {
+      name: "WhatsApp",
+      url: `https://wa.me/${WHATSAPP_NUMBER}`,
+      icon: <FaWhatsapp />,
+      style:
+        "bg-green-50 text-green-600 hover:bg-green-500",
+    },
+  ];
+
   return (
     <>
-      {/* ================================
-          SEO
-      ================================= */}
-
       <Helmet>
         <title>
-          Contact ServoraCare | Home Service Support
+          Contact ServoraCare | Home Services in Gwalior
         </title>
 
         <meta
           name="description"
-          content="Contact ServoraCare for trusted home services including electrician, plumbing, AC repair, CCTV installation, painting and cleaning support."
-        />
-
-        <meta
-          name="keywords"
-          content="ServoraCare contact, home service support, electrician contact, plumber contact, AC repair support, Gwalior home services"
+          content="Contact ServoraCare in Gwalior, Madhya Pradesh for electrician, plumbing, CCTV installation, AC repair, painting and room cleaning services. Reach us by phone, email or WhatsApp."
         />
 
         <link
@@ -84,16 +146,14 @@ ${formData.message}`;
           href="https://www.servoracare.in/contact"
         />
 
-        {/* Open Graph */}
-
         <meta
           property="og:title"
-          content="Contact ServoraCare"
+          content="Contact ServoraCare | Gwalior"
         />
 
         <meta
           property="og:description"
-          content="Get in touch with ServoraCare for reliable home service solutions."
+          content="Have a question about home services in Gwalior? Contact ServoraCare by phone, email or WhatsApp."
         />
 
         <meta
@@ -106,26 +166,33 @@ ${formData.message}`;
           content="website"
         />
 
-        {/* Local Business Schema */}
+        <meta
+          name="robots"
+          content="index, follow"
+        />
 
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "LocalBusiness",
+            "@type": "Organization",
             name: "ServoraCare",
-            url: "https://www.servoracare.in",
-            telephone: "+91-6265123521",
-            email: "support@servoracare.in",
-
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "Gwalior",
-              addressRegion: "Madhya Pradesh",
-              addressCountry: "India",
+            url: "https://www.servoracare.in/",
+            description:
+              "ServoraCare is an online home services platform serving customers in Gwalior, Madhya Pradesh.",
+            email: EMAIL,
+            telephone: PHONE_NUMBER,
+            founder: {
+              "@type": "Person",
+              name: "Boby Singh",
             },
-
-            openingHours: "Mo-Sa 09:30-18:30",
-
+            areaServed: {
+              "@type": "City",
+              name: "Gwalior",
+              containedInPlace: {
+                "@type": "State",
+                name: "Madhya Pradesh",
+              },
+            },
             sameAs: [
               "https://www.facebook.com/Boby.Singh.saini.908/",
               "https://www.instagram.com/servoracare.in",
@@ -137,9 +204,7 @@ ${formData.message}`;
 
       <div className="min-h-screen bg-slate-50">
 
-        {/* =================================
-            HERO
-        ================================= */}
+        {/* HERO */}
 
         <section className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-blue-700 text-white">
 
@@ -153,33 +218,27 @@ ${formData.message}`;
             <div className="max-w-3xl">
 
               <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-4 py-2 rounded-full text-sm font-medium mb-6 backdrop-blur-sm">
-
                 <FaWhatsapp className="text-green-400" />
-
                 We're here to help
-
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
-
                 Let's Talk About
                 <span className="text-orange-400">
                   {" "}Your Service Needs
                 </span>
-
               </h1>
 
               <p className="mt-6 text-lg sm:text-xl text-blue-100 max-w-2xl leading-relaxed">
-
-                Have a question, need a service, or want to work with
-                ServoraCare? Our team is ready to help you.
-
+                Have a question, need a home service, or want to
+                work with ServoraCare? Contact our team for
+                assistance with our services and booking process.
               </p>
 
               <div className="flex flex-wrap gap-4 mt-8">
 
                 <a
-                  href="tel:+916265123521"
+                  href={`tel:${PHONE_NUMBER}`}
                   className="inline-flex items-center gap-3 bg-white text-blue-900 px-6 py-3.5 rounded-xl font-semibold hover:bg-blue-50 transition shadow-lg"
                 >
                   <FaPhoneAlt />
@@ -187,9 +246,9 @@ ${formData.message}`;
                 </a>
 
                 <a
-                  href="https://wa.me/916265123521"
+                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 bg-green-500 text-white px-6 py-3.5 rounded-xl font-semibold hover:bg-green-600 transition shadow-lg"
                 >
                   <FaWhatsapp />
@@ -199,24 +258,21 @@ ${formData.message}`;
               </div>
 
             </div>
-
           </div>
-
         </section>
 
-        {/* =================================
-            MAIN CONTENT
-        ================================= */}
+        {/* MAIN CONTENT */}
 
         <main className="max-w-7xl mx-auto px-6 py-14 lg:py-20">
 
           <div className="grid lg:grid-cols-5 gap-8">
 
-            {/* =================================
-                CONTACT INFORMATION
-            ================================= */}
+            {/* CONTACT INFORMATION */}
 
-            <section className="lg:col-span-2">
+            <section
+              className="lg:col-span-2"
+              aria-labelledby="contact-information"
+            >
 
               <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-7 sm:p-9">
 
@@ -226,13 +282,17 @@ ${formData.message}`;
                     Contact Information
                   </span>
 
-                  <h2 className="text-3xl font-bold text-slate-900 mt-2">
+                  <h2
+                    id="contact-information"
+                    className="text-3xl font-bold text-slate-900 mt-2"
+                  >
                     Get in Touch
                   </h2>
 
                   <p className="text-slate-500 mt-3 leading-relaxed">
-                    Reach out to us through phone, email or WhatsApp.
-                    We will be happy to assist you.
+                    Contact ServoraCare through phone, email or
+                    WhatsApp for questions about services,
+                    bookings and customer support.
                   </p>
 
                 </div>
@@ -242,18 +302,15 @@ ${formData.message}`;
                   {/* PHONE */}
 
                   <a
-                    href="tel:+916265123521"
+                    href={`tel:${PHONE_NUMBER}`}
                     className="group flex items-start gap-4"
                   >
 
                     <div className="w-12 h-12 shrink-0 rounded-xl bg-blue-50 flex items-center justify-center group-hover:bg-blue-900 transition">
-
                       <FaPhoneAlt className="text-blue-700 group-hover:text-white transition" />
-
                     </div>
 
                     <div>
-
                       <p className="text-sm text-slate-400 font-medium">
                         Phone
                       </p>
@@ -261,7 +318,6 @@ ${formData.message}`;
                       <p className="font-semibold text-slate-900 mt-1">
                         +91 62651 23521
                       </p>
-
                     </div>
 
                   </a>
@@ -269,54 +325,46 @@ ${formData.message}`;
                   {/* EMAIL */}
 
                   <a
-                    href="mailto:support@servoracare.in"
+                    href={`mailto:${EMAIL}`}
                     className="group flex items-start gap-4"
                   >
 
                     <div className="w-12 h-12 shrink-0 rounded-xl bg-orange-50 flex items-center justify-center group-hover:bg-orange-500 transition">
-
                       <FaEnvelope className="text-orange-500 group-hover:text-white transition" />
-
                     </div>
 
                     <div>
-
                       <p className="text-sm text-slate-400 font-medium">
                         Email
                       </p>
 
                       <p className="font-semibold text-slate-900 mt-1 break-all">
-                        support@servoracare.in
+                        {EMAIL}
                       </p>
-
                     </div>
 
                   </a>
 
-                  {/* LOCATION */}
+                  {/* SERVICE AREA */}
 
                   <div className="flex items-start gap-4">
 
                     <div className="w-12 h-12 shrink-0 rounded-xl bg-green-50 flex items-center justify-center">
-
                       <FaMapMarkerAlt className="text-green-600" />
-
                     </div>
 
                     <div>
-
                       <p className="text-sm text-slate-400 font-medium">
-                        Office Location
+                        Service Area
                       </p>
 
                       <p className="font-semibold text-slate-900 mt-1">
-                        Aditya Puram, Gwalior, Madhya Pradesh, 474005.
+                        Gwalior, Madhya Pradesh
                       </p>
 
                       <p className="text-sm text-slate-500 mt-1">
-                        India
+                        474005, India
                       </p>
-
                     </div>
 
                   </div>
@@ -326,15 +374,12 @@ ${formData.message}`;
                   <div className="flex items-start gap-4">
 
                     <div className="w-12 h-12 shrink-0 rounded-xl bg-purple-50 flex items-center justify-center">
-
                       <FaClock className="text-purple-600" />
-
                     </div>
 
                     <div>
-
                       <p className="text-sm text-slate-400 font-medium">
-                        Working Hours
+                        Support Hours
                       </p>
 
                       <p className="font-semibold text-slate-900 mt-1">
@@ -351,7 +396,7 @@ ${formData.message}`;
 
                 </div>
 
-                {/* SOCIAL */}
+                {/* SOCIAL LINKS */}
 
                 <div className="border-t border-slate-200 mt-9 pt-8">
 
@@ -361,59 +406,32 @@ ${formData.message}`;
 
                   <div className="flex gap-3">
 
-                    <a
-                      href="https://www.facebook.com/Boby.Singh.saini.908/"
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label="Facebook"
-                      className="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center hover:bg-blue-900 hover:text-white transition"
-                    >
-                      <FaFacebook />
-                    </a>
-
-                    <a
-                      href="https://www.instagram.com/servoracare.in"
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label="Instagram"
-                      className="w-11 h-11 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center hover:bg-pink-600 hover:text-white transition"
-                    >
-                      <FaInstagram />
-                    </a>
-
-                    <a
-                      href="https://www.linkedin.com/company/servoracare/"
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label="LinkedIn"
-                      className="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center hover:bg-blue-700 hover:text-white transition"
-                    >
-                      <FaLinkedin />
-                    </a>
-
-                    <a
-                      href="https://wa.me/916265123521"
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label="WhatsApp"
-                      className="w-11 h-11 rounded-xl bg-green-50 text-green-600 flex items-center justify-center hover:bg-green-500 hover:text-white transition"
-                    >
-                      <FaWhatsapp />
-                    </a>
+                    {socialLinks.map((social) => (
+                      <a
+                        key={social.name}
+                        href={social.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={social.name}
+                        className={`w-11 h-11 rounded-xl flex items-center justify-center text-lg text-white transition ${social.style}`}
+                      >
+                        {social.icon}
+                      </a>
+                    ))}
 
                   </div>
 
                 </div>
 
               </div>
-
             </section>
 
-            {/* =================================
-                CONTACT FORM
-            ================================= */}
+            {/* CONTACT FORM */}
 
-            <section className="lg:col-span-3">
+            <section
+              className="lg:col-span-3"
+              aria-labelledby="contact-form-heading"
+            >
 
               <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-7 sm:p-9">
 
@@ -423,13 +441,16 @@ ${formData.message}`;
                     Send Us a Message
                   </span>
 
-                  <h2 className="text-3xl font-bold text-slate-900 mt-2">
+                  <h2
+                    id="contact-form-heading"
+                    className="text-3xl font-bold text-slate-900 mt-2"
+                  >
                     How Can We Help?
                   </h2>
 
                   <p className="text-slate-500 mt-3">
-                    Fill in the details below and we will connect with
-                    you through WhatsApp.
+                    Complete the form below to prepare your
+                    message in WhatsApp.
                   </p>
 
                 </div>
@@ -439,87 +460,102 @@ ${formData.message}`;
                   className="space-y-5"
                 >
 
-                  {/* NAME + EMAIL */}
+                  {/* NAME AND EMAIL */}
 
                   <div className="grid sm:grid-cols-2 gap-5">
 
                     <div>
-
-                      <label className="block text-sm font-semibold text-slate-700 mb-2">
+                      <label
+                        htmlFor="contact-name"
+                        className="block text-sm font-semibold text-slate-700 mb-2"
+                      >
                         Full Name
                       </label>
 
                       <input
+                        id="contact-name"
                         type="text"
                         name="name"
                         value={formData.name}
                         onChange={handleChange}
                         placeholder="Enter your name"
-                        className="w-full border border-slate-200 bg-slate-50 rounded-xl px-4 py-3.5 outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                        autoComplete="name"
+                        maxLength={80}
                         required
+                        className="w-full border border-slate-200 bg-slate-50 rounded-xl px-4 py-3.5 outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
                       />
-
                     </div>
 
                     <div>
-
-                      <label className="block text-sm font-semibold text-slate-700 mb-2">
+                      <label
+                        htmlFor="contact-email"
+                        className="block text-sm font-semibold text-slate-700 mb-2"
+                      >
                         Email Address
                       </label>
 
                       <input
+                        id="contact-email"
                         type="email"
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="you@example.com"
-                        className="w-full border border-slate-200 bg-slate-50 rounded-xl px-4 py-3.5 outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                        autoComplete="email"
+                        maxLength={120}
                         required
+                        className="w-full border border-slate-200 bg-slate-50 rounded-xl px-4 py-3.5 outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
                       />
-
                     </div>
 
                   </div>
 
-                  {/* PHONE + SUBJECT */}
+                  {/* PHONE AND SUBJECT */}
 
                   <div className="grid sm:grid-cols-2 gap-5">
 
                     <div>
-
-                      <label className="block text-sm font-semibold text-slate-700 mb-2">
+                      <label
+                        htmlFor="contact-phone"
+                        className="block text-sm font-semibold text-slate-700 mb-2"
+                      >
                         Phone Number
                       </label>
 
                       <input
+                        id="contact-phone"
                         type="tel"
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
                         placeholder="+91 XXXXX XXXXX"
+                        autoComplete="tel"
                         pattern="[0-9+\-\s]{10,15}"
-                        className="w-full border border-slate-200 bg-slate-50 rounded-xl px-4 py-3.5 outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                        maxLength={15}
                         required
+                        className="w-full border border-slate-200 bg-slate-50 rounded-xl px-4 py-3.5 outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
                       />
-
                     </div>
 
                     <div>
-
-                      <label className="block text-sm font-semibold text-slate-700 mb-2">
+                      <label
+                        htmlFor="contact-subject"
+                        className="block text-sm font-semibold text-slate-700 mb-2"
+                      >
                         Subject
                       </label>
 
                       <input
+                        id="contact-subject"
                         type="text"
                         name="subject"
                         value={formData.subject}
                         onChange={handleChange}
                         placeholder="How can we help?"
-                        className="w-full border border-slate-200 bg-slate-50 rounded-xl px-4 py-3.5 outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                        maxLength={120}
                         required
+                        className="w-full border border-slate-200 bg-slate-50 rounded-xl px-4 py-3.5 outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
                       />
-
                     </div>
 
                   </div>
@@ -527,51 +563,72 @@ ${formData.message}`;
                   {/* MESSAGE */}
 
                   <div>
-
-                    <label className="block text-sm font-semibold text-slate-700 mb-2">
+                    <label
+                      htmlFor="contact-message"
+                      className="block text-sm font-semibold text-slate-700 mb-2"
+                    >
                       Your Message
                     </label>
 
                     <textarea
-                      rows="6"
+                      id="contact-message"
+                      rows={6}
                       name="message"
                       value={formData.message}
                       onChange={handleChange}
                       placeholder="Tell us how we can help you..."
-                      className="w-full border border-slate-200 bg-slate-50 rounded-xl px-4 py-3.5 outline-none resize-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                      maxLength={2000}
                       required
+                      className="w-full border border-slate-200 bg-slate-50 rounded-xl px-4 py-3.5 outline-none resize-y transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
                     />
-
                   </div>
 
-                  {/* BUTTON */}
+                  {/* PRIVACY NOTICE */}
+
+                  <p className="text-xs text-slate-500 leading-relaxed">
+                    By submitting this form, you agree that the
+                    information entered will be included in a
+                    WhatsApp message addressed to ServoraCare.
+                    WhatsApp will handle that communication under
+                    its own privacy policy. Please avoid sharing
+                    passwords or sensitive personal information.
+                  </p>
+
+                  {/* ERROR */}
+
+                  {error && (
+                    <p
+                      role="alert"
+                      className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl p-3"
+                    >
+                      {error}
+                    </p>
+                  )}
+
+                  {/* SUBMIT */}
 
                   <button
                     type="submit"
                     className="w-full flex items-center justify-center gap-3 bg-blue-900 hover:bg-blue-800 text-white py-4 rounded-xl text-base font-semibold transition shadow-lg shadow-blue-900/20"
                   >
-
                     <FaPaperPlane />
-
                     Send Message on WhatsApp
-
                   </button>
 
                   <p className="text-xs text-center text-slate-400">
-                    Your message will open directly in WhatsApp.
+                    Your WhatsApp application will open with
+                    your message ready to send. You must press
+                    Send in WhatsApp to deliver it.
                   </p>
 
                 </form>
 
               </div>
-
             </section>
 
           </div>
 
-          {/* =================================
-              MAP
-          ================================= */}
+          {/* LOCATION */}
 
           <section className="mt-10">
 
@@ -582,21 +639,17 @@ ${formData.message}`;
                 <div className="flex items-center gap-3">
 
                   <div className="w-11 h-11 rounded-xl bg-green-50 flex items-center justify-center">
-
                     <FaMapMarkerAlt className="text-green-600" />
-
                   </div>
 
                   <div>
-
                     <h2 className="text-xl font-bold text-slate-900">
-                      Our Location
+                      ServoraCare Service Area
                     </h2>
 
                     <p className="text-sm text-slate-500">
-                      Adiya Puram, Gwalior, Madhya Pradesh, 474005.
+                      Gwalior, Madhya Pradesh, India
                     </p>
-
                   </div>
 
                 </div>
@@ -604,13 +657,14 @@ ${formData.message}`;
               </div>
 
               <iframe
-                title="ServoraCare Gwalior Location"
-                src="https://www.google.com/maps?q=Gwalior,Madhya%20Pradesh&output=embed"
+                title="Map showing Gwalior Madhya Pradesh"
+                src="https://www.google.com/maps?q=Gwalior%2C%20Madhya%20Pradesh%2C%20India&output=embed"
                 width="100%"
                 height="420"
                 style={{ border: 0 }}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
               />
 
             </div>
@@ -619,9 +673,7 @@ ${formData.message}`;
 
         </main>
 
-        {/* =================================
-            BOTTOM CTA
-        ================================= */}
+        {/* BOTTOM CTA */}
 
         <section className="bg-blue-950 text-white">
 
@@ -630,21 +682,20 @@ ${formData.message}`;
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
 
               <div>
-
                 <h2 className="text-2xl sm:text-3xl font-bold">
-                  Need immediate assistance?
+                  Need Assistance?
                 </h2>
 
                 <p className="text-blue-200 mt-2">
-                  Call us or connect with us on WhatsApp.
+                  Contact ServoraCare for questions about our
+                  home services and booking process.
                 </p>
-
               </div>
 
               <div className="flex flex-wrap gap-3">
 
                 <a
-                  href="tel:+916265123521"
+                  href={`tel:${PHONE_NUMBER}`}
                   className="inline-flex items-center gap-2 bg-white text-blue-900 px-6 py-3 rounded-xl font-semibold hover:bg-blue-50 transition"
                 >
                   <FaPhoneAlt />
@@ -652,9 +703,9 @@ ${formData.message}`;
                 </a>
 
                 <a
-                  href="https://wa.me/916265123521"
+                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-green-500 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-600 transition"
                 >
                   <FaWhatsapp />
