@@ -43,6 +43,7 @@ const SupportInbox = lazy(() => import("./pages/admin/SupportInbox"));
 const Payments = lazy(() => import("./pages/admin/Payments"));
 const AdminBlogs = lazy(() => import("./pages/admin/AdminBlogs"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Loading screen
 function PageLoader() {
@@ -208,6 +209,8 @@ function App() {
                 </AdminRoute>
               }
             />
+            {/* 404 PAGE */}
+          <Route path="*" element={<NotFound />} />
 
           </Route>
         </Routes>
