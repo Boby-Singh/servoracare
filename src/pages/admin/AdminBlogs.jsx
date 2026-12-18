@@ -8,6 +8,9 @@ import {
   Eye,
   EyeOff,
   RefreshCw,
+  MessageSquare,
+  CheckCircle,
+  XCircle,
 } from "lucide-react";
 
 const API_BASE = (
@@ -53,6 +56,11 @@ export default function AdminBlogs() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [comments, setComments] = useState([]);
+  const [commentsLoading, setCommentsLoading] = useState(true);
+  const [commentFilter, setCommentFilter] = useState("pending");
+  const [commentActionId, setCommentActionId] = useState(null);
+  const [commentsError, setCommentsError] = useState("");
 
   const getToken = () => localStorage.getItem("token");
 
@@ -95,9 +103,29 @@ export default function AdminBlogs() {
     }
   }, []);
 
+  const loadComments = useCallback(async () => {
+    try {
+      setCommentsLoading(true);
+      setCommentsError("");
+
+      const data = await apiRequest(`${BLOG_API}/admin/comments`);
+      const list = Array.isArray(data.comments)
+        ? data.comments
+        : Array.isArray(data)
+          ? data
+          : [];
+      setComments(list);
+    } catch (err) {
+      setCommentsError(err.message || "Unable to load blog comments.");
+    } finally {
+      setCommentsLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
     loadPosts();
-  }, [loadPosts]);
+    loadComments();
+  }, [loadPosts, loadComments]);
 
   const updateField = (event) => {
     const { name, value, type, checked } = event.target;
@@ -199,6 +227,50 @@ export default function AdminBlogs() {
       await loadPosts();
     } catch (err) {
       setError(err.message || "Unable to update status.");
+    }
+  };
+
+  const updateCommentStatus = async (comment, status) => {
+    const actionLabel = status === "approved" ? "approve" : "reject";
+    const confirmed = window.confirm(`Are you sure you want to ${actionLabel} this comment?`);
+    if (!confirmed) return;
+
+    setCommentActionId(comment._id);
+    setCommentsError("");
+    setNotice("");
+
+    try {
+      const data = await apiRequest(`${BLOG_API}/admin/comments/${comment._id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ status }),
+      });
+      setNotice(data.message || `Comment ${status} successfully.`);
+      await loadComments();
+    } catch (err) {
+      setCommentsError(err.message || `Unable to ${actionLabel} comment.`);
+    } finally {
+      setCommentActionId(null);
+    }
+  };
+
+  const deleteComment = async (comment) => {
+    const confirmed = window.confirm("Permanently delete this comment? This cannot be undone.");
+    if (!confirmed) return;
+
+    setCommentActionId(comment._id);
+    setCommentsError("");
+    setNotice("");
+
+    try {
+      const data = await apiRequest(`${BLOG_API}/admin/comments/${comment._id}`, {
+        method: "DELETE",
+      });
+      setNotice(data.message || "Comment deleted successfully.");
+      await loadComments();
+    } catch (err) {
+      setCommentsError(err.message || "Unable to delete comment.");
+    } finally {
+      setCommentActionId(null);
     }
   };
 
@@ -586,6 +658,146 @@ export default function AdminBlogs() {
               ))}
             </div>
           )}
+        </section>
+
+        {/* BLOG COMMENT MODERATION */}
+        <section className="mt-10 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+          <div className="flex flex-col justify-between gap-4 border-b border-gray-100 px-5 py-5 sm:flex-row sm:items-center sm:px-6">
+            <div>
+              <h2 className="flex items-center gap-2 text-xl font-bold text-gray-900">
+                <MessageSquare size={21} /> Blog Comments
+              </h2>
+              <p className="mt-1 text-sm text-gray-500">
+                Review comments submitted by readers and approve them before they appear publicly.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={loadComments}
+              disabled={commentsLoading}
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-60"
+            >
+              <RefreshCw size={16} className={commentsLoading ? "animate-spin" : ""} />
+              Refresh comments
+            </button>
+          </div>
+
+          {commentsError && (
+            <div className="m-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800" role="alert">
+              {commentsError}
+            </div>
+          )}
+
+          <div className="flex flex-wrap gap-2 border-b border-gray-100 px-5 py-4 sm:px-6">
+            {["pending", "approved", "rejected", "all"].map((status) => {
+              const count = status === "all"
+                ? comments.length
+                : comments.filter((comment) => comment.status === status).length;
+              return (
+                <button
+                  key={status}
+                  type="button"
+                  onClick={() => setCommentFilter(status)}
+                  className={`rounded-full px-4 py-2 text-sm font-semibold capitalize transition ${
+                    commentFilter === status
+                      ? "bg-blue-700 text-white"
+                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                  }`}
+                >
+                  {status} ({count})
+                </button>
+              );
+            })}
+          </div>
+
+          {commentsLoading ? (
+            <p className="p-8 text-center text-gray-600">Loading comments...</p>
+          ) : (() => {
+            const visibleComments = comments.filter((comment) =>
+              commentFilter === "all" ? true : comment.status === commentFilter
+            );
+
+            if (visibleComments.length === 0) {
+              return (
+                <p className="p-8 text-center text-gray-500">
+                  No {commentFilter === "all" ? "comments" : `${commentFilter} comments`} found.
+                </p>
+              );
+            }
+
+            return (
+              <div className="divide-y divide-gray-100">
+                {visibleComments.map((comment) => {
+                  const articleTitle =
+                    comment.blog?.title || comment.blogTitle || comment.post?.title || "Blog article";
+                  const author = comment.authorName || comment.user?.name || "Website user";
+                  const created = comment.createdAt
+                    ? new Date(comment.createdAt).toLocaleString("en-IN")
+                    : "Date unavailable";
+                  const isBusy = commentActionId === comment._id;
+
+                  return (
+                    <article key={comment._id} className="p-5 sm:px-6">
+                      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h3 className="font-bold text-gray-900">{author}</h3>
+                            <span className={`rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${
+                              comment.status === "approved"
+                                ? "bg-green-100 text-green-800"
+                                : comment.status === "rejected"
+                                  ? "bg-red-100 text-red-800"
+                                  : "bg-amber-100 text-amber-800"
+                            }`}>
+                              {comment.status || "pending"}
+                            </span>
+                          </div>
+                          <p className="mt-1 text-xs text-gray-500">
+                            On: <span className="font-semibold">{articleTitle}</span> · {created}
+                          </p>
+                          <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-6 text-gray-700">
+                            {comment.content || "(Empty comment)"}
+                          </p>
+                        </div>
+
+                        <div className="flex shrink-0 flex-wrap gap-2">
+                          {comment.status !== "approved" && (
+                            <button
+                              type="button"
+                              disabled={isBusy}
+                              onClick={() => updateCommentStatus(comment, "approved")}
+                              className="inline-flex items-center gap-1.5 rounded-lg bg-green-600 px-3 py-2 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-60"
+                            >
+                              <CheckCircle size={15} /> Approve
+                            </button>
+                          )}
+                          {comment.status !== "rejected" && (
+                            <button
+                              type="button"
+                              disabled={isBusy}
+                              onClick={() => updateCommentStatus(comment, "rejected")}
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 px-3 py-2 text-sm font-semibold text-amber-800 hover:bg-amber-50 disabled:opacity-60"
+                            >
+                              <XCircle size={15} /> Reject
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            disabled={isBusy}
+                            onClick={() => deleteComment(comment)}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-60"
+                          >
+                            <Trash2 size={15} /> Delete
+                          </button>
+                        </div>
+                      </div>
+                      {isBusy && <p className="mt-2 text-xs text-gray-500">Updating comment...</p>}
+                    </article>
+                  );
+                })}
+              </div>
+            );
+          })()}
         </section>
       </div>
     </div>
